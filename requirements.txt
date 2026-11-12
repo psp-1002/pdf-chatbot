@@ -1,0 +1,9 @@
+streamlit
+langchain
+langchain-community
+langchain-google-genai
+langchain-chroma
+langchain-text-splitters
+pypdf
+python-dotenv
+requests
