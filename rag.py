@@ -21,7 +21,7 @@ DB_DIR = "chroma_db"
 PROMPT = ChatPromptTemplate.from_template(
     """You are a helpful assistant answering questions about the user's PDF documents.
 Use ONLY the context below. If the answer is not in the context, say
-"I couldn't find that in the documents."
+"I couldn't find that in the documents.You may do simple calculations from values in the context (e.g. age from a date of birth and an admission or report date)."
 
 Chat history:
 {history}
@@ -33,6 +33,31 @@ Question: {question}
 Answer:"""
 )
 
+PROMPT_ANALYZE = ChatPromptTemplate.from_template(
+    """You are an analytical assistant helping a user understand their documents.
+
+Rules:
+1. Facts about the documents (values, names, dates, quotes) must come ONLY from the context below.
+   Mention the file and page for each fact, like [file p.N].
+2. You MAY use general knowledge to explain, interpret, compare, and reason about those facts.
+   Put that part under the heading "General knowledge (not from your documents)".
+3. If the answer needs data the documents do not contain, say what is missing.
+4. For medical or lab documents: list the relevant values with units, compare them with any
+   reference ranges printed in the document, flag values that are high or low, and explain what
+   such results are commonly associated with. Use wording like "can be associated with" or
+   "may suggest". Do NOT state a definite diagnosis and do NOT suggest medicines or doses.
+   Mention questions the user could ask their doctor, and say clearly if a value looks urgent.
+5. End medical answers with: "This is educational information, not a diagnosis. Please consult a doctor."
+
+Chat history:
+{history}
+
+Context:
+{context}
+
+Question: {question}
+Answer:"""
+)
 
 def _embeddings():
     return GoogleGenerativeAIEmbeddings(model=EMBED_MODEL)
@@ -134,14 +159,24 @@ def load_vectorstore():
     return Chroma(persist_directory=DB_DIR, embedding_function=_embeddings())
 
 
-def answer(vs, question, history="", k=5):
+def answer(vs, question, history="", k=5, mode="strict"):
+    if mode == "analyze":
+        k = max(k, 8)  # more context helps with broader questions
     docs = vs.as_retriever(search_kwargs={"k": k}).invoke(question)
     context = "\n\n".join(
         f"[{d.metadata.get('source')} p.{d.metadata.get('page', 0) + 1}]\n{d.page_content}"
         for d in docs
     )
-    llm = ChatGoogleGenerativeAI(model=CHAT_MODEL, temperature=0.2)
-    response = (PROMPT | llm).invoke(
+    prompt = PROMPT_ANALYZE if mode == "analyze" else PROMPT
+    llm = ChatGoogleGenerativeAI(
+        model=CHAT_MODEL, temperature=0.4 if mode == "analyze" else 0.2
+    )
+    response = (prompt | llm).invoke(
         {"context": context, "question": question, "history": history}
     )
-    return response.content, docs
+    content = response.content
+    if isinstance(content, list):  # newer Gemini returns a list of content blocks
+        content = "".join(
+            b.get("text", "") if isinstance(b, dict) else str(b) for b in content
+        )
+    return content, docs

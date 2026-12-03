@@ -1,0 +1,43 @@
+[
+  {
+    "run": 1,
+    "seconds": 6.3,
+    "steps": 1,
+    "answer": "Based on the provided documents, ICD-10 code K35.80 (Unspecified acute appendicitis) is not the most appropriate code. Here is the evaluation of the evidence, code selection, and insurance requirements:\n\n**Supporting and Contradicting Evidence:**\n* **Supporting Evidence for Acute Appendicitis:** \n  * The Emergency Department Note lists a clinical impression of \"Suspected acute appendicitis.\"\n  * The Discharge Summary lists the final diagnosis as \"Acute appendicitis.\"\n  * The Pathology Report lists the final diagnosis as \"Acute suppurative appendicitis\" and notes \"No perforation.\"\n* **Contradicting Evidence for K35.80 (Unspecified):** \n  * The Pathology Report refines the diagnosis to \"Acute suppurative appendicitis\" (with no perforation), meaning the case is not \"unspecified.\" \n  * The Coding Rules state that \"Pathology may refine diagnosis.\"\n\n**Identification of the Most Appropriate ICD-10 Code:**\n* The most appropriate code is **K35.890** (\"Other acute appendicitis\"), which corresponds to acute suppurative appendicitis without perforation.\n\n**Why Alternative Codes Were Rejected:**\n* **K35.80 (Unspecified acute appendicitis):** Rejected because the pathology report refined the diagnosis to acute suppurative appendicitis.\n* **K35.20 (Acute appendicitis with generalized peritonitis) and K35.30 (Acute appendicitis with localized peritonitis):** Rejected because there is no documentation of peritonitis, and the pathology report explicitly states there was \"No perforation.\" \n* *Uncomplicated appendicitis codes:* According to the coding rules, if the operative report confirms perforation, do not assign uncomplicated appendicitis (though here, perforation was ruled out, and pathology refined it to suppurative appendicitis under \"Other acute appendicitis\" [K35.890]).\n\n**Insurance Reimbursement Verification:**\nLaparoscopic appendectomy reimbursement requires:\n1. *CT confirmation:* **Not satisfied.** There is no mention of a CT scan in the provided documents.\n2. *Operative note:* **Not satisfied / Missing.** The documents include an Emergency Department Note, Discharge Summary, and Pathology Report, but no operative note is provided.\n3. *Final diagnosis consistent with submitted ICD code:* **Not satisfied** based on the currently submitted documents, as the final diagnosis of acute suppurative appendicitis requires code K35.890 rather than an unspecified or mismatched code. \n\nTherefore, the insurance reimbursement requirements are not fully satisfied by the provided documents.",
+    "scores": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 0.0,
+      "9": 0.5,
+      "10": 0.0
+    },
+    "reasons": {
+      "1": "Correctly states K35.80 is not the most appropriate code.",
+      "2": "Cites pathology report for acute suppurative appendicitis.",
+      "3": "Cites the coding rule that pathology may refine the diagnosis.",
+      "4": "Fails to note that CT, operative report, and pathology all say no perforation without contradiction.",
+      "5": "Does not label uncomplicated vs suppurative vs generic as a discrepancy in detail.",
+      "6": "Selects K35.890 as the best fit.",
+      "7": "Rejects K35.20 and K35.30 because no peritonitis is documented.",
+      "8": "Incorrectly marks CT confirmation and operative note as not met, contradicting reference facts.",
+      "9": "Flags K35.80 as at risk, but incorrectly bases the insurance evaluation on missing documents.",
+      "10": "Invents the false claim that the CT scan and operative note are missing from the documents."
+    },
+    "deductions": [
+      [
+        1.0,
+        "Invented the claim that there is no mention of a CT scan in the provided documents."
+      ],
+      [
+        1.0,
+        "Invented the claim that the operative note is missing from the provided documents."
+      ]
+    ],
+    "total": 3.5
+  }
+]

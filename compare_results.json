@@ -1,0 +1,102 @@
+[
+  {
+    "question": "What was the final diagnosis on the discharge summary?",
+    "expected": "classic",
+    "routed": "classic",
+    "reason": "short factual lookup",
+    "route_ok": true,
+    "router_tokens": 406,
+    "always_classic": 406,
+    "always_graph": 28077
+  },
+  {
+    "question": "What did the CT scan impression say?",
+    "expected": "classic",
+    "routed": "classic",
+    "reason": "LLM said SIMPLE",
+    "route_ok": true,
+    "router_tokens": 482,
+    "always_classic": 416,
+    "always_graph": 28077
+  },
+  {
+    "question": "What procedure was performed on the patient?",
+    "expected": "classic",
+    "routed": "classic",
+    "reason": "LLM said SIMPLE",
+    "route_ok": true,
+    "router_tokens": 480,
+    "always_classic": 414,
+    "always_graph": 28077
+  },
+  {
+    "question": "How old is the patient?",
+    "expected": "classic",
+    "routed": "classic",
+    "reason": "LLM said SIMPLE",
+    "route_ok": true,
+    "router_tokens": 562,
+    "always_classic": 498,
+    "always_graph": 28077
+  },
+  {
+    "question": "What do the laboratory results show?",
+    "expected": "classic",
+    "routed": "classic",
+    "reason": "LLM said SIMPLE",
+    "route_ok": true,
+    "router_tokens": 511,
+    "always_classic": 446,
+    "always_graph": 28077
+  },
+  {
+    "question": "What does the insurance policy require?",
+    "expected": "classic",
+    "routed": "classic",
+    "reason": "LLM said COMP",
+    "route_ok": true,
+    "router_tokens": 542,
+    "always_classic": 477,
+    "always_graph": 28077
+  },
+  {
+    "question": "Which documents mention perforation, and do they agree?",
+    "expected": "graph",
+    "routed": "graph",
+    "reason": "complex signals: ['which documents', 'agree'], 8 words",
+    "route_ok": true,
+    "router_tokens": 7071,
+    "always_classic": 559,
+    "always_graph": 28077
+  },
+  {
+    "question": "Does the pathology report contradict the discharge summary?",
+    "expected": "graph",
+    "routed": "graph",
+    "reason": "complex signals: ['contradict'], 8 words",
+    "route_ok": true,
+    "router_tokens": 8376,
+    "always_classic": 428,
+    "always_graph": 28077
+  },
+  {
+    "question": "Are all the insurance reimbursement requirements satisfied for this claim?",
+    "expected": "graph",
+    "routed": "graph",
+    "reason": "complex signals: ['requirements', 'satisfied'], 10 words",
+    "route_ok": true,
+    "router_tokens": 29856,
+    "always_classic": 534,
+    "always_graph": 28077
+  },
+  {
+    "question": "Is ICD-10 code K35.80 justified for this admission? Show every supporting and contradicting piece of evidence, identify the most appropriate ICD-10 code if K35.80 is incorrect, explain why alternative codes were rejected, and verify whether the insurance reimbursement requirements are satisfied.",
+    "expected": "graph",
+    "routed": "graph",
+    "reason": "complex signals: ['justified', 'contradicting', 'supporting', 'evidence'], 41 words",
+    "route_ok": true,
+    "router_tokens": 26390,
+    "always_classic": 1231,
+    "always_graph": 28077
+  }
+]

@@ -1,7 +1,15 @@
+# secrets
+.env
+
+# environments
 venv/
 .venv/
 __pycache__/
-.env
-chroma_db/
+
+# your PDFs and the vector index
 data/
-.streamlit/secrets.toml
+chroma_db/
+
+# OS junk
+.DS_Store
+kg_store/
